@@ -52,5 +52,33 @@ fs.readFile('input.in','utf-8', (err, data) => {
         }
     }
 
-    console.log(p1);  
+    console.log(`p1: ${p1}`);
+    
+    const bigBarcode = barcodes.join("");
+
+    let start = 0;
+
+    for(let i = 0; i < bigBarcode.length; i++) {
+        if(bigBarcode[i] !== "?") {
+            start = i;
+            break;
+        }
+    }
+
+    for(let len = start+1; len < bigBarcode.length; len++) {
+        const CHARS = bigBarcode.slice(0,len);
+        let isMatch = true;
+
+        for(let i = len; i < bigBarcode.length; i++) {
+            if(CHARS[i%len] !== bigBarcode[i] && CHARS[i%len] !== "?" && bigBarcode[i] !== "?") {
+                isMatch = false;
+                break;
+            }
+        }
+
+        if(isMatch) {
+            console.log(`p2: ${len}`);
+            break;
+        }
+    }
 });
